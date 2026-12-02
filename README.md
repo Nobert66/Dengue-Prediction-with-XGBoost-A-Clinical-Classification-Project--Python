@@ -181,3 +181,65 @@ The remaining variables, including the other symptoms (headache, muscle pain, ra
 **The error profile suits a screening setting.** The model produced no false negatives, so no infected patient in the test set was missed. The cost was 2 false positives, meaning 2 healthy patients were flagged for follow-up. In screening, a false alarm is usually less harmful than a missed case.
 
 **The evidence is strong but limited.** The test set contains only 204 patients, so each error shifts the metrics noticeably. The scores are best read as an estimate of performance, not a guarantee that the model will do as well on new patients or in other regions.
+
+## Next Steps
+
+- **Use a stratified split:** Re-run the pipeline with `train_test_split(..., stratify=y)` so both sets keep the same class ratio.
+- **Build a full Pipeline:** Combine encoding, scaling, and the model into a single scikit-learn `Pipeline`, and save that so predictions on new data work end to end.
+- **Compare baseline models:** Test Random Forest, LightGBM, CatBoost, and logistic regression against XGBoost.
+- **Improve encoding:** One-hot encode `Location` and `Gender` instead of label encoding.
+- **Explain predictions:** Add SHAP values to show how each feature affects individual patients.
+- **Validate externally:** Test the model on a dengue dataset from a different region or hospital.
+- **Build a demo app:** Wrap the model in a small Streamlit app for interactive predictions.
+
+  ## How to Run
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Nobert66/dengue-xgboost-classifier.git
+cd dengue-xgboost-classifier
+```
+
+**2. Install the dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**3. Add the dataset**
+
+Place `Dengue_clinical_dataset.csv` in the `data/` folder.
+
+**4. Launch the notebook**
+
+```bash
+jupyter notebook notebooks/xgboost_dengue.ipynb
+```
+
+### requirements.txt
+
+```
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+joblib
+jupyter
+```
+
+## Author
+
+**Nobert Wafula**
+
+- GitHub: [@Nobert66](https://github.com/your-username)
+- LinkedIn: [Nobert Wafula](https://www.linkedin.com/in/nobert-wafula)
+- Email: your.wafulawakasala@gmail.com
+
+## License
+
+This project is released under the MIT License. See the `LICENSE` file for details.
+
+The dataset may be covered by its own license, so check its terms before redistributing the data.
