@@ -234,7 +234,7 @@ jupyter
 
 **Nobert Wafula**
 
-- GitHub: [@Nobert66](https://github.com/your-username)
+- GitHub: [Nobert66](https://github.com/Nobert66)
 - LinkedIn: [Nobert Wafula](https://www.linkedin.com/in/nobert-wafula)
 - Email: your.wafulawakasala@gmail.com
 
